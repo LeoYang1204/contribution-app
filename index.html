@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>填写贡献</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; background: #f2f2f2; }
+    input, textarea, select { width: 100%; margin: 10px 0; padding: 10px; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #4A90E2; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #3a78c5; }
+    label { font-weight: bold; display: block; margin-top: 15px; }
+    h2 { text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>填写贡献</h2>
+  <form onsubmit="saveContribution(event)">
+    <label>日期</label>
+    <input type="date" id="date" required>
+
+    <label>姓名</label>
+    <input type="text" id="name" required>
+
+    <label>完成任务</label>
+    <textarea id="tasks" required></textarea>
+
+    <label>主动承担的事情</label>
+    <textarea id="initiatives"></textarea>
+
+    <label>帮助他人</label>
+    <textarea id="help"></textarea>
+
+    <label>自评分（0-100）</label>
+    <input type="range" id="score" min="0" max="100" value="80" oninput="scoreValue.textContent=this.value">
+    <div>当前评分：<span id="scoreValue">80</span></div>
+
+    <label>贡献星级</label>
+    <select id="stars">
+      <option value="1">⭐</option>
+      <option value="2">⭐⭐</option>
+      <option value="3">⭐⭐⭐</option>
+      <option value="4">⭐⭐⭐⭐</option>
+      <option value="5">⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <button type="submit">提交贡献</button>
+  </form>
+
+  <script>
+    function saveContribution(e) {
+      e.preventDefault();
+      const entry = {
+        date: date.value,
+        name: name.value,
+        tasks: tasks.value,
+        initiatives: initiatives.value,
+        help: help.value,
+        score: score.value,
+        stars: stars.value
+      };
+      const existing = JSON.parse(localStorage.getItem("contributions") || "[]");
+      existing.push(entry);
+      localStorage.setItem("contributions", JSON.stringify(existing));
+      alert("✅ 今日贡献已保存！");
+      e.target.reset();
+      scoreValue.textContent = "80";
+    }
+  </script>
+</body>
+</html>
